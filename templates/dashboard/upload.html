@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="upload-container glass-panel fade-in">
+    <div class="upload-header">
+        <h1>Analyze Healthcare Data</h1>
+        <p>Upload a CSV with hospital capacity data (Cols: Hospital Name, Location Type, Beds, Patients) to calculate utilization and overcrowding metrics.</p>
+    </div>
+    
+    {% if error %}
+    <div class="alert error">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data" class="upload-form">
+        {% csrf_token %}
+        <div class="file-drop-area">
+            <span class="fake-btn">Choose files</span>
+            <span class="file-msg">or drag and drop here (.csv only)</span>
+            <input class="file-input" type="file" name="csv_file" accept=".csv" required>
+        </div>
+        <button type="submit" class="submit-btn primary-btn">Start Analysis</button>
+    </form>
+</div>
+
+<script>
+    const fileInput = document.querySelector('.file-input');
+    const fileMsg = document.querySelector('.file-msg');
+    
+    fileInput.addEventListener('change', () => {
+        if (fileInput.files.length > 0) {
+            fileMsg.textContent = fileInput.files[0].name;
+            fileMsg.style.color = 'var(--text-100)';
+        }
+    });
+</script>
+{% endblock %}
